@@ -9,6 +9,50 @@ from django.views.decorators.http import require_POST
 
 logger = logging.getLogger(__name__)
 
+import os
+import json
+import requests
+
+from django.http import JsonResponse
+from django.views.decorators.http import require_POST
+
+@require_POST
+def savage_chat(request):
+    data = json.loads(request.body)
+
+    message = data.get("message", "").strip()
+    history = data.get("history", [])
+
+    if not message:
+        return JsonResponse(
+            {"error": "Message required"},
+            status=400
+        )
+
+    try:
+        response = requests.post(
+            os.environ["SAVAGE_API_URL"] + "/chat",
+            headers={
+                "Authorization": "Bearer " +
+                os.environ["SAVAGE_API_KEY"]
+            },
+            json={
+                "message": message,
+                "history": history
+            },
+            timeout=180
+        )
+
+        response.raise_for_status()
+        return JsonResponse(response.json())
+
+    except requests.RequestException:
+        return JsonResponse(
+            {"error": "AI server unavailable"},
+            status=503
+        )
+
+
 
 def _playful_reply(message):
     lower_message = message.lower()
