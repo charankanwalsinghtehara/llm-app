@@ -101,6 +101,6 @@ CSRF_TRUSTED_ORIGINS = [
 ]
 
 # Chat agent API configuration
-CHAT_AGENT_URL = os.getenv("CHAT_AGENT_URL", "")
-CHAT_AGENT_API_KEY = os.getenv("CHAT_AGENT_API_KEY", "")
+CHAT_AGENT_URL = os.getenv("CHAT_AGENT_URL", "https://jennifer-boating-operating-accommodation.trycloudflare.com")
+CHAT_AGENT_API_KEY = os.getenv("CHAT_AGENT_API_KEY", "v_9aKrPSXauzO7yif4kZ5fBf3q59tF1B-YdpeccpTvk")
 
