@@ -1,7 +1,18 @@
-from django.urls import path
 
-from chat.views import chat
+from django.urls import path
+from django.http import JsonResponse
+from chat.views import savage_chat
+
+
+def home(request):
+    return JsonResponse({
+        "status": "online",
+        "model": "English Savage GPT",
+        "message": "Backend is running"
+    })
+
 
 urlpatterns = [
-    path("api/chat/", chat, name="chat"),
+    path("", home, name="home"),
+    path("chat/", savage_chat, name="savage_chat"),
 ]
