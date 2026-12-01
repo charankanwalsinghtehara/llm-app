@@ -15,4 +15,7 @@ def home(request):
 urlpatterns = [
     path("", home, name="home"),
     path("chat/", savage_chat, name="savage_chat"),
+    path("health/", health_check, name="health_check"),
+
+
 ]
