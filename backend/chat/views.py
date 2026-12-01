@@ -76,3 +76,12 @@ def savage_chat(request):
             {"error": "Invalid AI server response"},
             status=502
         )
+
+from django.http import JsonResponse
+
+def health_check(request):
+    return JsonResponse({
+        "status": "ok",
+        "message": "Django backend is running"
+    })
+
